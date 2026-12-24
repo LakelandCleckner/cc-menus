@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "cc_menus:block/menu_terminal"
+  },
+  "facing=east": {
+   "model": "cc_menus:block/menu_terminal",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "cc_menus:block/menu_terminal",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "cc_menus:block/menu_terminal",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="cc_menus"
+version="1.6.0"
+displayName="CC Menus"
+authors="LakelandCleckner"
+displayURL="https://github.com/LakelandCleckner/cc-menus"
+description='''Adds the Menu Terminal: a ComputerCraft peripheral that lets a Lua program open a real Minecraft menu (slots, storage item grids, buttons, tabs, text boxes, labels, bars) for whoever right-clicks it. Needed on both server and client.'''
+
+[[dependencies.cc_menus]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.cc_menus]]
+modId="computercraft"
+type="required"
+versionRange="[1.113,)"
+ordering="AFTER"
+side="BOTH"

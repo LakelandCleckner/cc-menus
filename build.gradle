@@ -1,0 +1,62 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+group = mod_group
+version = mod_version
+base.archivesName = mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+neoForge {
+    version = neo_version
+
+    runs {
+        client { client() }
+        server { server() }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Compile against the other mods; none of them is bundled.
+    compileOnly 'maven.modrinth:cc-tweaked:1ewzHZYg'
+    compileOnly 'maven.modrinth:advancedperipherals:fxjzpAbL'
+    compileOnly 'maven.modrinth:refined-storage:lHHiI26k'
+    compileOnly 'maven.modrinth:ae2:DxZ2waV0'
+    compileOnly 'maven.modrinth:mekanism:5KzzycBT'
+    compileOnly 'maven.modrinth:jei:Eynzc0hl'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-parameters'
+}
+
+jar {
+    from('LICENSE')
+    manifest.attributes(
+        'Implementation-Title': mod_id,
+        'Implementation-Version': mod_version
+    )
+}

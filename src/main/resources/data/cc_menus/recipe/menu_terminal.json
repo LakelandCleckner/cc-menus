@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "IGI",
+  "ICI",
+  "IHI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "C": {
+   "item": "computercraft:computer_normal"
+  },
+  "H": {
+   "item": "minecraft:chest"
+  }
+ },
+ "result": {
+  "id": "cc_menus:menu_terminal",
+  "count": 1
+ }
+}
